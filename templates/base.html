@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Treble Clef</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+  </head>
+  <body>
+    <header>
+      <div id="leftHeader">
+        <a href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='images/misc/treble-clef-logo.jpg') }}" alt="Treble Clef logo">
+        </a>
+      </div>
+
+      <div id="midHeader">
+        <form id="searchBoxForm" action="{{ url_for('search') }}" method="post">
+          <input id="searchBox" type="text" placeholder="Book Title Search" name="search">
+          <input id="searchIcon" type="image" src="{{ url_for('static', filename='images/misc/search-icon.png') }}" alt="search icon">
+        </form>
+
+        <div class="dropdown">
+          <p class="dropdownSelect">Select Category</p>
+          <div class="dropdownContent">
+            {% for category in categories %}
+              <p>
+                <a href="{{ url_for('category', categoryId=category.categoryId) }}">
+                  {{ category.categoryName }}
+                </a>
+              </p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <a class="addBookLink" href="{{ url_for('add_book') }}">Add Book</a>
+    </header>
+
+    <main>{% block container %}{% endblock %}</main>
+
+    <footer>
+      &copy; The Treble Clef
+    </footer>
+  </body>
+</html>

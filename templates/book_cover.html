@@ -1,0 +1,5 @@
+{% if cover_exists(book.image) %}
+    <img src="{{ url_for('static', filename='images/books/' + book.image) }}" alt="{{ book.title }}">
+{% else %}
+    <span class="missingCover">Cover unavailable</span>
+{% endif %}

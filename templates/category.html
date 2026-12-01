@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block container %}
+<main>
+    <section id="catLeft">
+        {% for cat in categories %}
+            {% if selectedCategory and selectedCategory.categoryId == cat.categoryId %}
+                <p class="selectedCategory">{{ cat.categoryName }}</p>
+            {% else %}
+                <p class="notSelectedCategory">
+                    <a href="{{ url_for('category', categoryId=cat.categoryId) }}">
+                        {{ cat.categoryName }}
+                    </a>
+                </p>
+            {% endif %}
+        {% endfor %}
+    </section>
+
+    <section id="catRight">
+        {% if selectedCategory %}
+            <form class="priceFilter" method="get" action="{{ url_for('category') }}">
+                <input type="hidden" name="categoryId" value="{{ selectedCategory.categoryId }}">
+                <label>Minimum price ($)
+                    <input type="number" step="0.01" name="min_price" value="{{ min_price }}">
+                </label>
+                <label>Maximum price ($)
+                    <input type="number" step="0.01" name="max_price" value="{{ max_price }}">
+                </label>
+                <button type="submit">Filter</button>
+            </form>
+            {% if not books %}
+                <p>No books match this price range in {{ selectedCategory.categoryName }}.</p>
+            {% endif %}
+        {% endif %}
+        {% if searchTerm %}
+            <p style="margin:20px;">Search results for "{{ searchTerm }}"</p>
+        {% endif %}
+
+        {% if nothingFound %}
+            <p style="color:#dd1d5e; font-weight:bold; margin:20px; font-size:1.2em;">
+                No results found for "{{ searchTerm }}"
+            </p>
+        {% endif %}
+
+        {% for book in books %}
+        <div class="book">
+            <div>
+                <a href="{{ url_for('book_detail', bookId=book.bookId) }}" aria-label="{{ book.title }}">
+                    {% include 'book_cover.html' %}
+                </a>
+            </div>
+
+            <div class="bookDetailBox">
+                <p class="bookTitle">
+                    <a href="{{ url_for('book_detail', bookId=book.bookId) }}">{{ book.title }}</a>
+                </p>
+                <p class="bookDetail">by {{ book.author }}</p>
+                <p class="bookDetail">ISBN: {{ book.isbn }}</p>
+                <p class="bookPrice">${{ '%.2f'|format(book.price) }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}
